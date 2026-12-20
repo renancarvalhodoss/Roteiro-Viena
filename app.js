@@ -13,6 +13,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbxuvYm3trfabj4fkS1lY-IA
 const DAYS = [
   {
     id: '22',
+    dayNum: 1,
     date: 'Terça-feira · 22/12/2026',
     title: 'Chegada a Viena e Prater',
     short: 'Voo, check-in e passeio leve pelo Prater e Wintermarkt.',
@@ -21,17 +22,19 @@ const DAYS = [
     period: 'Tarde / Noite',
     attractions: ['Prater', 'Wintermarkt am Riesenradplatz'],
     timeline: [
-      { time: 'Manhã', event: 'Saída de Mutxamel', detail: 'Carro até o aeroporto de Alicante-Elche. Estacionamento no Arena Park.' },
+      { time: '≈ 09h00', event: 'Saída de Mutxamel', detail: 'Saiam de casa por volta das 09h00. O aeroporto de Alicante-Elche fica a cerca de 30–40 min de carro. Cheguem com pelo menos 2h de antecedência.', maps: 'https://www.google.com/maps/dir/Mutxamel/Alicante-Elche+Airport' },
+      { time: 'Antes do voo', event: 'Estacionamento Arena Park', detail: 'Deixem o carro no Arena Park e sigam para o terminal.', maps: 'https://www.google.com/maps/search/?api=1&query=Arena+Park+Alicante+Airport' },
       { time: '12h40 – 15h30', event: 'Voo Alicante → Viena', detail: 'Horário do voo. Confirmar terminal e portão no dia.' },
-      { time: 'Tarde', event: 'Deslocamento ao hotel', detail: 'Railjet/REX → Hauptbahnhof → U1 Praterstern → U2 Messe-Prater → Motel One Wien-Prater.' },
+      { time: '≈ 16h00–17h00', event: 'Aeroporto → Hotel', detail: 'Railjet/REX até Wien Hauptbahnhof (~15–20 min) → U1 até Praterstern → U2 até Messe-Prater → 3 min a pé até ao Motel One.', maps: 'https://www.google.com/maps/dir/Vienna+Airport/Motel+One+Wien-Prater' },
       { time: 'Check-in', event: 'Motel One Wien-Prater', detail: 'Ausstellungsstraße 40, 1020 Wien. Check-in a partir das 15h.' },
-      { time: 'Final da tarde', event: 'Passeio leve pelo Prater', detail: 'Ideal para a criança após o voo. Sem pressa.' },
-      { time: 'Noite', event: 'Wintermarkt am Riesenradplatz', detail: 'Mercado de Natal junto à roda-gigante. Ambiente festivo e próximo do hotel.' },
+      { time: 'Final da tarde', event: 'Passeio leve pelo Prater', detail: 'Ideal para a criança após o voo. Sem pressa. A 5–10 min a pé do hotel.', maps: 'https://www.google.com/maps/dir/Motel+One+Wien-Prater/Wiener+Prater' },
+      { time: 'Noite', event: 'Wintermarkt am Riesenradplatz', detail: 'Mercado de Natal junto à roda-gigante. Ambiente festivo e muito perto do hotel.', maps: 'https://www.google.com/maps/search/?api=1&query=Wintermarkt+Riesenradplatz+Vienna' },
       { time: 'Jantar', event: 'Proximidades do hotel', detail: 'Opções casuais na zona do Prater. Dia tranquilo.' }
     ]
   },
   {
     id: '23',
+    dayNum: 2,
     date: 'Quarta-feira · 23/12/2026',
     title: 'Centro histórico e mercados de Natal',
     short: 'Stephansdom, Graben, Hofburg, Rathausplatz e caminhadas pelo centro.',
@@ -40,15 +43,17 @@ const DAYS = [
     period: 'Dia inteiro',
     attractions: ['Stephansdom', 'Graben', 'Kohlmarkt', 'Hofburg', 'Heldenplatz', 'Maria-Theresien-Platz', 'Rathausplatz'],
     timeline: [
-      { time: 'Manhã', event: 'Stephansdom e arredores', detail: 'Catedral de Santo Estêvão. Exterior e, se desejarem, interior (entrada paga).' },
-      { time: 'Manhã', event: 'Graben e Kohlmarkt', detail: 'Ruas comerciais e de passeio. Sequência geográfica natural.' },
+      { time: '≈ 09h30', event: 'Saída do hotel', detail: 'U2 Messe-Prater → U1 até Stephansplatz (cerca de 10–12 min).', maps: 'https://www.google.com/maps/dir/Motel+One+Wien-Prater/Stephansdom+Vienna' },
+      { time: 'Manhã', event: 'Stephansdom', detail: 'Catedral de Santo Estêvão. Exterior gratuito; interior pago se quiserem entrar.' },
+      { time: 'Manhã', event: 'Graben e Kohlmarkt', detail: 'Ruas comerciais e de passeio. Sequência geográfica natural a pé.', maps: 'https://www.google.com/maps/dir/Stephansdom/Hofburg+Vienna' },
       { time: 'Meio-dia', event: 'Hofburg e Heldenplatz', detail: 'Palácio imperial — jardins e praças exteriores (gratuitos).' },
-      { time: 'Tarde', event: 'Maria-Theresien-Platz', detail: 'Praça entre os museus. Ótima para fotos e pausa.' },
-      { time: 'Tarde / Noite', event: 'Mercado de Natal da Rathausplatz', detail: 'Um dos mais icónicos de Viena. Luzes, comida e ambiente natalício.' }
+      { time: 'Tarde', event: 'Maria-Theresien-Platz', detail: 'Praça entre os museus. Ótima para fotos e pausa.', maps: 'https://www.google.com/maps/dir/Hofburg+Vienna/Maria-Theresien-Platz' },
+      { time: 'Tarde / Noite', event: 'Mercado de Natal da Rathausplatz', detail: 'Um dos mais icónicos de Viena. Luzes, comida e ambiente natalício. Volta ao hotel de metro (U2).', maps: 'https://www.google.com/maps/dir/Maria-Theresien-Platz/Rathausplatz+Vienna' }
     ]
   },
   {
     id: '24',
+    dayNum: 3,
     date: 'Quinta-feira · 24/12/2026',
     title: 'Palácio de Schönbrunn e Natal',
     short: 'Jardins de Schönbrunn, Gloriette (se o tempo permitir) e mercado de Natal.',
@@ -57,14 +62,16 @@ const DAYS = [
     period: 'Manhã / Tarde',
     attractions: ['Schönbrunn gardens', 'Gloriette', 'Mercado de Natal de Schönbrunn'],
     timeline: [
+      { time: '≈ 09h00–09h30', event: 'Saída do hotel → Schönbrunn', detail: 'U2 até Karlsplatz → U4 até Schönbrunn (cerca de 25–30 min no total).', maps: 'https://www.google.com/maps/dir/Motel+One+Wien-Prater/Schönbrunn+Palace' },
       { time: 'Manhã', event: 'Jardins externos de Schönbrunn', detail: 'Os jardins são gratuitos. Ideal para caminhar com a criança.' },
       { time: 'Meio-dia', event: 'Gloriette', detail: 'Se as condições climáticas permitirem. Vista sobre o palácio e a cidade.' },
-      { time: 'Tarde', event: 'Mercado de Natal de Schönbrunn', detail: 'Um dos mercados mais bonitos. Ambiente elegante.' },
-      { time: 'Nota', event: 'Véspera de Natal', detail: 'Muitos restaurantes fecham cedo. Planeie o jantar com antecedência.' }
+      { time: 'Tarde', event: 'Mercado de Natal de Schönbrunn', detail: 'Um dos mercados mais bonitos. Ambiente elegante.', maps: 'https://www.google.com/maps/search/?api=1&query=Christmas+Market+Schönbrunn' },
+      { time: 'Nota', event: 'Véspera de Natal', detail: 'Muitos restaurantes fecham cedo. Planeiem o jantar com antecedência e voltem ao hotel com margem.' }
     ]
   },
   {
     id: '25',
+    dayNum: 4,
     date: 'Sexta-feira · 25/12/2026',
     title: 'Hundertwasserhaus e Belvedere',
     short: 'Arquitetura colorida, jardins do Belvedere e dia mais calmo de Natal.',
@@ -73,13 +80,15 @@ const DAYS = [
     period: 'Manhã / Tarde',
     attractions: ['Hundertwasserhaus', 'Belvedere gardens'],
     timeline: [
+      { time: '≈ 10h00', event: 'Saída do hotel → Hundertwasserhaus', detail: 'U1 ou combinação de metro + caminhada (cerca de 20–25 min). Dia mais leve.', maps: 'https://www.google.com/maps/dir/Motel+One+Wien-Prater/Hundertwasserhaus+Vienna' },
       { time: 'Manhã', event: 'Hundertwasserhaus', detail: 'Visita pelo exterior (a casa é residencial). Arquitetura única e colorida.' },
-      { time: 'Tarde', event: 'Jardins do Belvedere', detail: 'Passeio pelos jardins e fotografias do exterior do palácio.' },
+      { time: 'Tarde', event: 'Jardins do Belvedere', detail: 'Passeio pelos jardins e fotografias do exterior do palácio.', maps: 'https://www.google.com/maps/dir/Hundertwasserhaus+Vienna/Belvedere+Palace+Vienna' },
       { time: 'Nota', event: 'Dia de Natal', detail: 'Verificar funcionamento de mercados e restaurantes. Dia sem programação excessiva.' }
     ]
   },
   {
     id: '26',
+    dayNum: 5,
     date: 'Sábado · 26/12/2026',
     title: 'Bate-volta a Bratislava',
     short: 'Trem para a Eslováquia, centro histórico, castelo e mercados de Natal.',
@@ -88,15 +97,17 @@ const DAYS = [
     period: 'Dia inteiro',
     attractions: ['Hlavné námestie', "Michael's Gate", 'Centro histórico', 'Castelo de Bratislava'],
     timeline: [
-      { time: 'Manhã', event: 'Trem para Bratislava', detail: 'REX ou Os com Bratislava-Ticket ÖBB. Destino: Bratislava hlavná stanica.' },
-      { time: 'Manhã / Tarde', event: 'Centro histórico', detail: 'Hlavné námestie, Michael\'s Gate e ruas do casco antigo.' },
-      { time: 'Tarde', event: 'Castelo de Bratislava', detail: 'Jardins e áreas externas. Vista sobre o Danúbio.' },
+      { time: '≈ 08h30–09h00', event: 'Saída do hotel → Estação', detail: 'Vão até Wien Hauptbahnhof (U1 desde Praterstern ou combinação). Cheguem com margem.', maps: 'https://www.google.com/maps/dir/Motel+One+Wien-Prater/Wien+Hauptbahnhof' },
+      { time: 'Manhã', event: 'Trem para Bratislava', detail: 'REX ou Os com Bratislava-Ticket ÖBB (~1h). Destino: Bratislava hlavná stanica. Confirmar horário no app ÖBB na véspera.', maps: 'https://www.google.com/maps/dir/Wien+Hauptbahnhof/Bratislava+hlavná+stanica' },
+      { time: 'Manhã / Tarde', event: 'Centro histórico', detail: 'Hlavné námestie, Michael\'s Gate e ruas do casco antigo (cerca de 15–20 min a pé da estação).', maps: 'https://www.google.com/maps/dir/Bratislava+hlavná+stanica/Hlavné+námestie+Bratislava' },
+      { time: 'Tarde', event: 'Castelo de Bratislava', detail: 'Jardins e áreas externas. Vista sobre o Danúbio.', maps: 'https://www.google.com/maps/dir/Hlavné+námestie+Bratislava/Bratislava+Castle' },
       { time: 'Tarde', event: 'Mercados de Natal', detail: 'Ambiente festivo no centro. 26/12 é feriado de Santo Estêvão.' },
-      { time: 'Fim da tarde', event: 'Regresso a Viena', detail: 'Planeie a volta com margem de segurança. Confirme horários no app ÖBB.' }
+      { time: '≈ 17h00–18h00', event: 'Regresso a Viena', detail: 'Voltem com margem de segurança. Confirmem o horário do último comboio no app ÖBB.' }
     ]
   },
   {
     id: '27',
+    dayNum: 6,
     date: 'Domingo · 27/12/2026',
     title: 'Regresso a Alicante',
     short: 'Saída de madrugada, voo e regresso de carro a Mutxamel.',
@@ -105,10 +116,10 @@ const DAYS = [
     period: 'Madrugada / Manhã',
     attractions: [],
     timeline: [
-      { time: 'Madrugada', event: 'Saída do hotel', detail: 'Voo às 06h15. Saia com margem generosa.' },
-      { time: 'Transfer', event: 'Hotel → Aeroporto', detail: 'Plano A: Uber/Bolt. Plano B: caminhada até Praterstern + VAB5.' },
-      { time: '06h15 – 09h15', event: 'Voo Viena → Alicante', detail: 'Confirmar terminal e portão.' },
-      { time: 'Manhã', event: 'Retirada do carro', detail: 'Arena Park → regresso de carro a Mutxamel.' }
+      { time: '≈ 03h30–04h00', event: 'Acordar e preparar', detail: 'Voo às 06h15. Saiam do hotel por volta das 04h00–04h15 no máximo.' },
+      { time: '≈ 04h00–04h15', event: 'Saída do hotel → Aeroporto', detail: 'Plano A: Uber/Bolt direto (simulação diurna ~€26, pode subir na madrugada). Plano B: caminhada até Praterstern (~10–12 min) + autocarro VAB5.', maps: 'https://www.google.com/maps/dir/Motel+One+Wien-Prater/Vienna+Airport' },
+      { time: '06h15 – 09h15', event: 'Voo Viena → Alicante', detail: 'Confirmar terminal e portão. Cheguem com pelo menos 1h30–2h de antecedência.' },
+      { time: 'Manhã', event: 'Retirada do carro + regresso', detail: 'Arena Park → carro → Mutxamel (cerca de 30–40 min).', maps: 'https://www.google.com/maps/dir/Alicante-Elche+Airport/Mutxamel' }
     ]
   }
 ];
@@ -151,7 +162,10 @@ function renderDayCards(containerId) {
   if (!container) return;
   container.innerHTML = DAYS.map((day, i) => `
     <article class="day-card" data-day="${day.id}" role="listitem" tabindex="0">
-      <img class="day-card-img" src="${day.img}" alt="${day.title}" loading="${i < 2 ? 'eager' : 'lazy'}" />
+      <div class="day-card-img-wrap">
+        <img class="day-card-img" src="${day.img}" alt="${day.title}" loading="${i < 2 ? 'eager' : 'lazy'}" />
+        <span class="day-badge">DIA ${day.dayNum}</span>
+      </div>
       <div class="day-card-body">
         <div class="day-date">${day.date}</div>
         <h3>${day.title}</h3>
@@ -222,6 +236,7 @@ function openDayModal(dayId) {
   const body = $('#modalBody');
   body.innerHTML = `
     <div class="modal-meta">
+      <span class="tag">DIA ${day.dayNum}</span>
       <span class="tag">${day.date}</span>
       <span class="tag">${day.period}</span>
       ${day.tags.map(t => `<span class="tag ${t.type}">${t.label}</span>`).join('')}
@@ -235,6 +250,7 @@ function openDayModal(dayId) {
           <div class="time">${item.time}</div>
           <div class="event">${item.event}</div>
           <div class="detail">${item.detail}</div>
+          ${item.maps ? `<a class="maps-link" href="${item.maps}" target="_blank" rel="noopener">📍 Ver trajeto no Google Maps</a>` : ''}
         </li>
       `).join('')}
     </ul>
@@ -457,7 +473,7 @@ function updateSyncStatus(state) {
   const text = el.querySelector('.sync-text');
   const labels = {
     synced: 'Sincronizado',
-    syncing: 'Sincronizando…',
+    syncing: 'A sincronizar…',
     error: 'Erro de sync',
     local: 'Modo local'
   };
@@ -545,7 +561,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Checklist buttons
   $('#btnRefresh')?.addEventListener('click', () => {
     fetchTasks();
-    showToast('Atualizando…');
+    showToast('A atualizar…');
   });
 
   $('#btnAddTask')?.addEventListener('click', () => {
