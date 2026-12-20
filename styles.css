@@ -374,10 +374,32 @@ button {
   box-shadow: 0 0 0 2px var(--amber), var(--shadow-md);
 }
 
-.day-card-img {
+.day-card-img-wrap {
+  position: relative;
   height: 180px;
-  object-fit: cover;
+  overflow: hidden;
+}
+
+.day-card-img {
+  height: 100%;
   width: 100%;
+  object-fit: cover;
+}
+
+.day-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(11, 28, 44, 0.72);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.15);
 }
 
 .day-card-body {
@@ -385,6 +407,22 @@ button {
   flex: 1;
   display: flex;
   flex-direction: column;
+}
+
+.maps-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--navy-soft);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.maps-link:hover {
+  color: var(--amber-dark);
 }
 
 .day-date {
