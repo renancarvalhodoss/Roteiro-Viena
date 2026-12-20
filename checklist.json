@@ -1,0 +1,78 @@
+{
+  "lastUpdated": "2026-12-20T18:00:00.000Z",
+  "updatedBy": "system",
+  "tasks": [
+    {
+      "id": "task-001",
+      "text": "Reservar o estacionamento Arena Park no aeroporto de Alicante-Elche (entrada 22/12, saída 27/12)",
+      "done": false,
+      "category": "Antes da viagem"
+    },
+    {
+      "id": "task-002",
+      "text": "Comprar o passe semanal de Viena para os dois adultos",
+      "done": false,
+      "category": "Antes da viagem"
+    },
+    {
+      "id": "task-003",
+      "text": "Comprar Bratislava-Ticket da ÖBB para os dois adultos",
+      "done": false,
+      "category": "Antes da viagem"
+    },
+    {
+      "id": "task-004",
+      "text": "Confirmar as condições de gratuidade da criança de 4 anos (transporte e atrações)",
+      "done": false,
+      "category": "Antes da viagem"
+    },
+    {
+      "id": "task-005",
+      "text": "Verificar se é necessário imprimir ou retirar o Bratislava-Ticket",
+      "done": false,
+      "category": "Antes da viagem"
+    },
+    {
+      "id": "task-006",
+      "text": "Conferir horários de ida e volta para Bratislava (trem REX/Os)",
+      "done": false,
+      "category": "Antes da viagem"
+    },
+    {
+      "id": "task-007",
+      "text": "Conferir os horários do ônibus VAB5 para o aeroporto (madrugada 27/12)",
+      "done": false,
+      "category": "Antes da viagem"
+    },
+    {
+      "id": "task-008",
+      "text": "Verificar preço de Uber e Bolt para a madrugada de retorno",
+      "done": false,
+      "category": "Antes da viagem"
+    },
+    {
+      "id": "task-009",
+      "text": "Separar documentos e cartões de embarque",
+      "done": false,
+      "category": "Antes da viagem"
+    },
+    {
+      "id": "task-010",
+      "text": "Conferir previsão do tempo para Viena e Bratislava",
+      "done": false,
+      "category": "Antes da viagem"
+    },
+    {
+      "id": "task-011",
+      "text": "Separar roupas de inverno (casacos, luvas, gorros, calçado impermeável)",
+      "done": false,
+      "category": "Antes da viagem"
+    },
+    {
+      "id": "task-012",
+      "text": "Planejar alimentação e restaurantes para 24 e 25/12 (véspera e Natal)",
+      "done": false,
+      "category": "Antes da viagem"
+    }
+  ]
+}

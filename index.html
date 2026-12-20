@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Guia interativo da viagem familiar a Viena e Bratislava — 22 a 27 de dezembro de 2026" />
+  <meta name="theme-color" content="#0B1C2C" />
+  <title>Nossa viagem a Viena · 22–27 dez 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">🎄</div>
+        <span>Viena 2026</span>
+      </div>
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="#overview" data-section="overview" class="active">Visão geral</a>
+        <a href="#roteiro" data-section="roteiro">Roteiro</a>
+        <a href="#checklist" data-section="checklist">Checklist</a>
+        <a href="#transportes" data-section="transportes">Transportes</a>
+        <a href="#orcamento" data-section="orcamento">Orçamento</a>
+        <a href="#mapa" data-section="mapa">Mapa</a>
+        <a href="#info" data-section="info">Info útil</a>
+      </nav>
+      <div class="sync-status" id="syncStatus" title="Estado de sincronização">
+        <span class="sync-dot"></span>
+        <span class="sync-text">Local</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img
+      class="hero-img"
+      src="https://images.unsplash.com/photo-1761273075425-da3642c4f83a?w=1600&q=80&auto=format&fit=crop"
+      alt="Mercado de Natal iluminado em Viena à noite"
+      fetchpriority="high"
+    />
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <h1>Nossa viagem a Viena</h1>
+        <p class="hero-subtitle">22 a 27 de dezembro de 2026</p>
+        <div class="hero-stats">
+          <div class="stat-pill">📅 <strong>6 dias</strong></div>
+          <div class="stat-pill">📍 Viena + Bratislava</div>
+          <div class="stat-pill">✅ <strong id="pendingCount">—</strong> pendentes</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <main class="main">
+    <!-- OVERVIEW -->
+    <section id="overview" class="section active">
+      <h2 class="section-title">Visão geral</h2>
+      <p class="section-desc">Resumo rápido da viagem em família — Viena e um dia em Bratislava.</p>
+
+      <div class="overview-grid">
+        <div class="summary-card">
+          <h3>Datas</h3>
+          <div class="value">22–27 dez</div>
+          <div class="sub">Terça a domingo · 2026</div>
+        </div>
+        <div class="summary-card">
+          <h3>Hotel</h3>
+          <div class="value">Motel One</div>
+          <div class="sub">Wien-Prater · Ausstellungsstraße 40</div>
+        </div>
+        <div class="summary-card">
+          <h3>Voos</h3>
+          <div class="value">ALC ⇄ VIE</div>
+          <div class="sub">Ida 12h40 · Volta 06h15</div>
+        </div>
+      </div>
+
+      <h2 class="section-title" style="margin-top:2rem">Roteiro em destaque</h2>
+      <p class="section-desc">Deslize ou use as setas para explorar cada dia.</p>
+
+      <div class="carousel-wrapper">
+        <div class="carousel" id="dayCarousel" role="list">
+          <!-- Cards gerados por JS -->
+        </div>
+        <div class="carousel-arrows">
+          <button class="carousel-arrow" id="carouselPrev" aria-label="Dia anterior">‹</button>
+          <button class="carousel-arrow" id="carouselNext" aria-label="Próximo dia">›</button>
+        </div>
+        <div class="carousel-nav" id="carouselDots"></div>
+      </div>
+    </section>
+
+    <!-- ROTEIRO -->
+    <section id="roteiro" class="section">
+      <h2 class="section-title">Roteiro completo</h2>
+      <p class="section-desc">Selecione um dia para ver todos os detalhes e a sequência recomendada.</p>
+      <div class="carousel-wrapper">
+        <div class="carousel" id="dayCarouselFull" role="list"></div>
+      </div>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section id="checklist" class="section">
+      <h2 class="section-title">Checklist compartilhado</h2>
+      <p class="section-desc">
+        Marque as tarefas. As alterações são sincronizadas entre dispositivos via Google Apps Script.
+      </p>
+
+      <div class="checklist-header">
+        <div class="progress-bar-wrap">
+          <div class="progress-label">
+            <span>Progresso</span>
+            <span id="progressText">0/0</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width:0%"></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+          <button class="btn btn-secondary" id="btnRefresh" title="Atualizar do servidor">↻ Atualizar</button>
+          <button class="btn btn-primary" id="btnAddTask">+ Nova tarefa</button>
+        </div>
+      </div>
+
+      <div id="checklistContainer">
+        <!-- Categorias e tarefas geradas por JS -->
+      </div>
+
+      <div class="add-task-form" id="addTaskForm" style="display:none">
+        <input type="text" id="newTaskInput" placeholder="Descreva a nova tarefa..." maxlength="200" />
+        <button class="btn btn-primary" id="btnSaveTask">Adicionar</button>
+        <button class="btn btn-ghost" id="btnCancelTask">Cancelar</button>
+      </div>
+    </section>
+
+    <!-- TRANSPORTES -->
+    <section id="transportes" class="section">
+      <h2 class="section-title">Transportes</h2>
+      <p class="section-desc">Deslocamentos importantes — aeroporto, hotel e Bratislava. Verifique sempre horários oficiais.</p>
+
+      <div class="transport-grid">
+        <!-- Chegada -->
+        <div class="transport-card">
+          <div class="transport-card-header">
+            <span>✈️</span>
+            <h3>Aeroporto → Hotel (22/12)</h3>
+          </div>
+          <div class="transport-card-body">
+            <p class="text-sm text-muted mb-2">
+              <strong>Hotel:</strong> Motel One Wien-Prater<br />
+              Ausstellungsstraße 40, 1020 Wien
+            </p>
+            <div class="plan-option">
+              <h4>🚂 Opção ferroviária (recomendada)</h4>
+              <div class="plan-meta">
+                <span>⏱ ~40–50 min</span>
+                <span>💶 ~€5,50 adulto (VOR)</span>
+              </div>
+              <ol class="text-sm" style="padding-left:1.2rem;color:var(--text-muted)">
+                <li>Railjet / REX do aeroporto → Wien Hauptbahnhof (~15–20 min)</li>
+                <li>U1 em direção a Leopoldau → Praterstern</li>
+                <li>U2 em direção a Seestadt → Messe-Prater (1 parada)</li>
+                <li>Caminhada curta até o hotel (~3 min)</li>
+              </ol>
+              <p class="text-sm mt-2" style="color:var(--text-muted)">
+                ⚠️ O passe urbano de Viena <strong>não cobre</strong> o trecho do aeroporto até o limite da cidade.
+                Crianças menores de 6 anos viajam grátis na ÖBB e Wiener Linien.
+              </p>
+            </div>
+            <div class="notice">
+              <span>ℹ️</span>
+              <span>Em 2026 há obras na linha S-Bahn. Prefira Railjet/REX para Hauptbahnhof. Confirme horários no app ÖBB ou WienMobil no dia da viagem.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Retorno -->
+        <div class="transport-card">
+          <div class="transport-card-header">
+            <span>🌅</span>
+            <h3>Hotel → Aeroporto (27/12)</h3>
+          </div>
+          <div class="transport-card-body">
+            <p class="text-sm text-muted mb-2">
+              Voo às <strong>06h15</strong>. Saída de madrugada do hotel.
+            </p>
+            <div class="plan-option">
+              <h4>🚗 Plano A — Uber / Bolt</h4>
+              <div class="plan-meta">
+                <span>⏱ ~25–35 min</span>
+                <span>💶 ~€26 (simulação diurna)</span>
+              </div>
+              <p class="text-sm text-muted">
+                Direto do hotel. O valor pode subir bastante na madrugada. Reserve com antecedência se possível ou abra o app com ~30 min de margem.
+              </p>
+            </div>
+            <div class="plan-option">
+              <h4>🚌 Plano B — VAB5 + caminhada</h4>
+              <div class="plan-meta">
+                <span>⏱ ~45–55 min</span>
+                <span>💶 Verificar no site</span>
+              </div>
+              <ol class="text-sm" style="padding-left:1.2rem;color:var(--text-muted)">
+                <li>Caminhada hotel → Praterstern (~10–12 min)</li>
+                <li>Ônibus VAB5 (Vienna Airport Bus) → Aeroporto</li>
+              </ol>
+              <p class="text-sm mt-2" style="color:var(--text-muted)">
+                Dois adultos pagantes. Confirmar gratuidade da criança de 4 anos. 
+                <strong>Verifique o horário exato do VAB5 em 27/12</strong> antes da viagem.
+              </p>
+            </div>
+            <div class="notice">
+              <span>⚠️</span>
+              <span>Não inventamos horários. Consulte viennaairport.com e o app WienMobil / ÖBB no dia anterior.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bratislava -->
+        <div class="transport-card" style="grid-column:1/-1">
+          <div class="transport-card-header">
+            <span>🇸🇰</span>
+            <h3>Bate-volta Bratislava (26/12)</h3>
+          </div>
+          <div class="transport-card-body">
+            <div class="plan-option">
+              <h4>🚂 Trem regional (REX ou Os) com Bratislava-Ticket</h4>
+              <div class="plan-meta">
+                <span>⏱ ~1h</span>
+                <span>💶 Bratislava-Ticket ÖBB</span>
+              </div>
+              <p class="text-sm text-muted mb-1">
+                Destino: <strong>Bratislava hlavná stanica</strong>. O ticket inclui transporte urbano em Bratislava no dia de validade.
+              </p>
+              <p class="text-sm text-muted">
+                26/12 é feriado de Santo Estêvão. Planeje a volta a Viena com margem de segurança.
+                Crianças menores de 6 anos viajam grátis na ÖBB.
+              </p>
+            </div>
+            <div class="notice">
+              <span>ℹ️</span>
+              <span>Compre o Bratislava-Ticket com antecedência no site ou app da ÖBB. Confirme se precisa de impressão ou se o bilhete digital é suficiente.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORÇAMENTO -->
+    <section id="orcamento" class="section">
+      <h2 class="section-title">Orçamento estimado</h2>
+      <p class="section-desc">
+        Valores apenas orientativos. Edite conforme as reservas reais. Não são preços confirmados.
+      </p>
+
+      <div style="overflow-x:auto">
+        <table class="budget-table" id="budgetTable">
+          <thead>
+            <tr>
+              <th>Categoria</th>
+              <th>Estimado (€)</th>
+              <th>Gasto real (€)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Transporte em Viena (passe semanal ×2)</td>
+              <td><input type="number" data-budget="estimado" data-cat="viena" value="50" min="0" step="1" /></td>
+              <td><input type="number" data-budget="real" data-cat="viena" value="0" min="0" step="1" /></td>
+            </tr>
+            <tr>
+              <td>Transporte Bratislava (ticket ×2)</td>
+              <td><input type="number" data-budget="estimado" data-cat="bratislava" value="36" min="0" step="1" /></td>
+              <td><input type="number" data-budget="real" data-cat="bratislava" value="0" min="0" step="1" /></td>
+            </tr>
+            <tr>
+              <td>Alimentação (5 dias)</td>
+              <td><input type="number" data-budget="estimado" data-cat="comida" value="350" min="0" step="1" /></td>
+              <td><input type="number" data-budget="real" data-cat="comida" value="0" min="0" step="1" /></td>
+            </tr>
+            <tr>
+              <td>Mercados de Natal / extras</td>
+              <td><input type="number" data-budget="estimado" data-cat="mercados" value="80" min="0" step="1" /></td>
+              <td><input type="number" data-budget="real" data-cat="mercados" value="0" min="0" step="1" /></td>
+            </tr>
+            <tr>
+              <td>Passeios e atrações</td>
+              <td><input type="number" data-budget="estimado" data-cat="passeios" value="40" min="0" step="1" /></td>
+              <td><input type="number" data-budget="real" data-cat="passeios" value="0" min="0" step="1" /></td>
+            </tr>
+            <tr>
+              <td>Transporte aeroporto (ida + volta)</td>
+              <td><input type="number" data-budget="estimado" data-cat="aeroporto" value="50" min="0" step="1" /></td>
+              <td><input type="number" data-budget="real" data-cat="aeroporto" value="0" min="0" step="1" /></td>
+            </tr>
+            <tr>
+              <td>Estacionamento Arena Park</td>
+              <td><input type="number" data-budget="estimado" data-cat="parking" value="60" min="0" step="1" /></td>
+              <td><input type="number" data-budget="real" data-cat="parking" value="0" min="0" step="1" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="budget-totals">
+        <div class="budget-total-card">
+          <div class="label">Total estimado</div>
+          <div class="amount" id="totalEstimado">€666</div>
+        </div>
+        <div class="budget-total-card">
+          <div class="label">Total gasto</div>
+          <div class="amount" id="totalReal">€0</div>
+        </div>
+        <div class="budget-total-card diff">
+          <div class="label">Diferença</div>
+          <div class="amount" id="totalDiff">€666</div>
+        </div>
+      </div>
+      <p class="text-sm text-muted mt-2">
+        * Valores são placeholders. Atualize com os preços reais das reservas.
+      </p>
+    </section>
+
+    <!-- MAPA -->
+    <section id="mapa" class="section">
+      <h2 class="section-title">Mapa dos pontos principais</h2>
+      <p class="section-desc">Hotel, atrações em Viena e o dia em Bratislava.</p>
+
+      <div class="map-container">
+        <iframe
+          title="Mapa da viagem a Viena e Bratislava"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=16.25%2C48.10%2C17.20%2C48.25&layer=mapnik&marker=48.218%2C16.404"
+          loading="lazy"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="map-legend">
+        <span>🏨 Hotel (Motel One Prater)</span>
+        <span>🎡 Prater / Riesenrad</span>
+        <span>⛪ Stephansdom</span>
+        <span>🏛️ Hofburg / Rathaus</span>
+        <span>👑 Schönbrunn</span>
+        <span>🎨 Hundertwasserhaus</span>
+        <span>🖼️ Belvedere</span>
+        <span>🇸🇰 Bratislava</span>
+        <span>✈️ Aeroporto VIE</span>
+      </div>
+      <p class="text-sm text-muted mt-2">
+        Mapa interativo via OpenStreetMap. Para navegação detalhada use Google Maps ou Apple Maps com os endereços da secção Info útil.
+      </p>
+    </section>
+
+    <!-- INFO ÚTIL -->
+    <section id="info" class="section">
+      <h2 class="section-title">Informações úteis</h2>
+      <p class="section-desc">Endereços, voos, bilhetes e links oficiais.</p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>🏨 Hotel</h3>
+          <ul>
+            <li><strong>Motel One Wien-Prater</strong></li>
+            <li>Ausstellungsstraße 40, 1020 Wien</li>
+            <li>Tel: +43 1 7297800</li>
+            <li>Check-in a partir das 15h · Check-out até 12h</li>
+            <li>~200 m da estação U2 Messe-Prater</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>🅿️ Estacionamento</h3>
+          <ul>
+            <li><strong>Arena Park</strong> — Aeroporto Alicante-Elche</li>
+            <li>Entrada: 22/12/2026</li>
+            <li>Saída: 27/12/2026</li>
+            <li>Reservar com antecedência online</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>✈️ Voos</h3>
+          <ul>
+            <li><strong>Ida:</strong> Alicante → Viena · 22/12 · 12h40–15h30</li>
+            <li><strong>Volta:</strong> Viena → Alicante · 27/12 · 06h15–09h15</li>
+            <li>Confirmar terminal e portão no dia</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>🎫 Bilhetes infantis</h3>
+          <ul>
+            <li>Criança de 4 anos: grátis na ÖBB (menores de 6)</li>
+            <li>Grátis no transporte urbano de Viena (menores de 6)</li>
+            <li>Confirmar regras específicas de cada atração</li>
+            <li>Bratislava: menores de 6 também grátis</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>🔗 Links oficiais</h3>
+          <ul>
+            <li><a href="https://www.wienerlinien.at" target="_blank" rel="noopener">Wiener Linien</a></li>
+            <li><a href="https://www.oebb.at" target="_blank" rel="noopener">ÖBB (comboios)</a></li>
+            <li><a href="https://www.viennaairport.com" target="_blank" rel="noopener">Vienna Airport</a></li>
+            <li><a href="https://www.viennaairport.com/en/passengers/arrival__parking/bus" target="_blank" rel="noopener">Vienna Airport Bus (VAB)</a></li>
+            <li><a href="https://www.wien.info" target="_blank" rel="noopener">Turismo de Viena</a></li>
+            <li><a href="https://www.visitbratislava.com" target="_blank" rel="noopener">Visit Bratislava</a></li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>📱 Apps recomendados</h3>
+          <ul>
+            <li><strong>WienMobil</strong> — transporte em Viena</li>
+            <li><strong>ÖBB</strong> — comboios e Bratislava-Ticket</li>
+            <li><strong>Citymapper</strong> ou Google Maps</li>
+            <li><strong>Uber / Bolt</strong> — transferes de madrugada</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAV (Mobile) -->
+  <nav class="bottom-nav" aria-label="Navegação inferior">
+    <a href="#overview" data-section="overview" class="active">
+      <span class="nav-icon">🏠</span>
+      Visão
+    </a>
+    <a href="#roteiro" data-section="roteiro">
+      <span class="nav-icon">📅</span>
+      Roteiro
+    </a>
+    <a href="#checklist" data-section="checklist">
+      <span class="nav-icon">✅</span>
+      Checklist
+    </a>
+    <a href="#transportes" data-section="transportes">
+      <span class="nav-icon">🚇</span>
+      Transp.
+    </a>
+    <a href="#orcamento" data-section="orcamento">
+      <span class="nav-icon">💶</span>
+      Orçam.
+    </a>
+    <a href="#info" data-section="info">
+      <span class="nav-icon">ℹ️</span>
+      Info
+    </a>
+  </nav>
+
+  <!-- DAY DETAIL MODAL -->
+  <div class="modal-overlay" id="dayModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Detalhes do dia</h2>
+        <button class="modal-close" id="modalClose" aria-label="Fechar">✕</button>
+      </div>
+      <img class="modal-img" id="modalImg" src="" alt="" />
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
