@@ -6,7 +6,7 @@
 // ============================================================
 // CONFIGURAÇÃO — SUBSTITUA PELA URL DO SEU GOOGLE APPS SCRIPT
 // ============================================================
-const API_URL = ''; // Ex: 'https://script.google.com/macros/s/AKfycb.../exec'
+const API_URL = 'https://script.google.com/macros/s/AKfycbxuvYm3trfabj4fkS1lY-IAwgF9Ma2pJMEGU1yS_JxfkwOT2_8ZysXGyr1GXA342S_H/exec'; // Ex: 'https://script.google.com/macros/s/AKfycb.../exec'
 // Se deixar vazio, o app funciona em modo local (localStorage) para testes.
 // ============================================================
 
