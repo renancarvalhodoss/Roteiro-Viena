@@ -473,7 +473,7 @@ function updateSyncStatus(state) {
   const text = el.querySelector('.sync-text');
   const labels = {
     synced: 'Sincronizado',
-    syncing: 'A sincronizar…',
+    syncing: 'Sincronizando…',
     error: 'Erro de sync',
     local: 'Modo local'
   };
@@ -561,7 +561,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Checklist buttons
   $('#btnRefresh')?.addEventListener('click', () => {
     fetchTasks();
-    showToast('A atualizar…');
+    showToast('Atualizando…');
   });
 
   $('#btnAddTask')?.addEventListener('click', () => {
