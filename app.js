@@ -457,7 +457,7 @@ function updateSyncStatus(state) {
   const text = el.querySelector('.sync-text');
   const labels = {
     synced: 'Sincronizado',
-    syncing: 'A sincronizar…',
+    syncing: 'Sincronizando…',
     error: 'Erro de sync',
     local: 'Modo local'
   };
