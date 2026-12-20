@@ -545,7 +545,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Checklist buttons
   $('#btnRefresh')?.addEventListener('click', () => {
     fetchTasks();
-    showToast('A atualizar…');
+    showToast('Atualizando…');
   });
 
   $('#btnAddTask')?.addEventListener('click', () => {
