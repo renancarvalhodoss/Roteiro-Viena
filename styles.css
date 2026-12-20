@@ -772,7 +772,7 @@ button {
   color: var(--text-light);
 }
 
-.task- {
+.task-check {
   flex-shrink: 0;
   width: 22px;
   height: 22px;
